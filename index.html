@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+</head>
+<body>
+    <header>
+
+        <div class="container header">
+            <nav>
+            <ul class="menu">
+                <img src="img/Group 33721.png" alt="">
+                <li><a href="E:\проект\каталог\index.html">КАТАЛОГ</a></li>
+                <li><a href="E:\проект\оформление заказа\index.html">ОФОРМЛЕНИЕ ЗАКАЗА</a></li>
+                <li><a href="E:\проект\контакты\index.html">КОНТАКТЫ</a></li>
+
+                <div class="icon-search">
+                   <img src="img/icon/ph_magnifying-glass-thin.svg" alt="">
+                   <li><a href="">ПОИСК</a></li> 
+                </div>
+                
+                <div class="icon-inst">
+                    <a href=""><img src="img/Group 2.svg" alt=""></a>
+                    <a href=""><img src="img/Group 3.svg" alt=""></a>
+                    <a href=""><img src="img/Group 4.svg" alt=""></a>           
+                </div>
+                
+
+                <div class="header-tel">
+                   <img src="img/icon/mdi-light_phone.svg" alt="">
+                   <a href="tel:+375 (29) 113-69-69">+375 (29) 113-69-69</a> 
+                </div>
+                <div class="cart-icon">
+                    <span>{{ cart.length }} {{ cart.length === 1 ? 'товар' : 'товаров' }}</span>
+                    <img src="img/icon/ph_handbag-thin.svg" alt="Корзина" @click="showCart = true">
+                </div> 
+
+                <div v-if="showCart" class="modal">
+                    <div class="modal-content">
+                        <h2>Корзина:</h2>
+                            <ul>
+                                <li v-for="item in cart">
+                                    {{ item.title }} — {{ item.price }}₽
+                                </li>
+                            </ul>
+                            <button @click="showCart = false">Закрыть</button>
+                        </div>
+                    </div>
+                </div>
+            </ul>
+            </nav>
+        </div>
+        
+    </header>
+
+    <main>
+        <div class="lover-flower-img">
+            <div class="lover-flower">
+                <h1>LOVER</h1>
+                <h1>FLOWER</h1>
+                <p>Создаём для тех, кто ценит свежесть и изящество цветка</p>
+                
+                <div class="view-the-catalog">
+                    <a href="E:\проект\каталог\index.html">СМОТРЕТЬ КАТАЛОГ</a>
+                </div>
+                
+            </div>
+
+            <div class="email-street container">
+                <div>
+                    <h4>zakaz@loverflower.by</h4>
+                    <p>Доставка 24/7 по договоренности с оператором</p>
+                </div>
+
+                <div>
+                    <h4>ул. Тимирязева 67</h4>
+                    <p>10:00 до 21:00 <br>без выходных</p>
+                </div>
+            </div>
+            
+        </div>
+        
+    
+
+    
+        <div class="container catalog-block" id="">
+            <div class="catalog-title">
+                <h2>КАТАЛОГ</h2>
+
+                <div class="catalog-desc">
+                    <p>У нас самый большой выбор цветов, букетов, открыток и подарков.<br> Мы всегда поможем вам подобрать букет для вашего события, наш<br>менеджер вас проконсультирует и поможет определиться с выбором</p>
+                    <p>Ознакомьтесь с нашими разделами каталога</p>            
+                </div>
+            </div>
+
+            <div class="catalog-cards">
+                
+                <div class="catalog-card-1">
+
+                    <h3>готовые букеты из сухоцветов</h3>
+
+                    <ul>
+                        <li><a href="">букеты</a></li>
+                        <li><a href="">для интерьера</a></li>
+                        <li><a href="">Композиции</a></li>
+                    </ul>
+                    <a href="E:\проект\каталог\index.html">смотреть каталог</a>
+                </div>
+            
+                <div class="catalog-card-2">
+
+                    <h3>Цветы</h3>
+
+                    <ul>
+                        <li><a href="">Сборные букеты</a></li>
+                        <li><a href="">Монобукеты</a></li>
+                        <li><a href="">Композиции из цветов</a></li>
+                        <li><a href="">розы</a></li>
+                        <li><a href="">свадебные</a></li>
+                    </ul>
+                    <a href="E:\проект\каталог\index.html">смотреть каталог</a>
+                </div>
+
+                <div class="catalog-card-3">
+
+                    <h3>дополнительно</h3>
+                    <ul>
+                        <li><a href="">шары</a></li>
+                        <li><a href="">игрушки</a></li>
+                        <li><a href="">открытки</a></li>
+                        <li><a href="">упаковка</a></li>
+                    </ul>
+                    <a href="E:\проект\каталог\index.html">смотреть каталог</a>
+                </div>
+            </div>
+        </div>       
+
+
+        <div class="container">
+            <div class="popular-bouquetss">
+               <h1>ПОПУЛЯРНЫЕ</h1>
+               <h1>БУКЕТЫ</h1>
+
+                <div>
+                    <p>Самые любимые композиции наших клиентов</p>
+                </div> 
+            </div>
+            
+        </div>
+
+        <div id="trash" class="container popular-bouquets">         
+
+            <div class="slides">
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114.png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114 (1).png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114 (2).png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114.png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114 (1).png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+
+                <div class="slide">
+                    <img class="popular-bouquets-img" src="img/image 114 (2).png" alt="">
+                    <p>Лучший день</p>
+                    <p>167.000 ₽</p>
+                    <a href="" @click.prevent="addToCart({id: 'product1', title: 'Лучший день', price: 167000})">
+                        <button class="popular-bouquets-btn">В корзину</button>
+                    </a>
+                </div>
+           </div>           
+
+        </div>
+
+        <div class="container catalog-a">
+            <div>
+                <a href="E:\проект\каталог\index.html">смотреть весь каталог</a> &#8594;
+            </div>
+            
+
+        </div>
+
+        <div class="back">
+            <div class="container how">
+                <h1>Как сделать <br>заказ</h1>
+            </div>
+
+            <div class="container zakaz">
+
+                <div class="steps">
+                    <div class="step">
+                        <h3>1 шаг</h3>
+                        <p>Выберите какие цветы или подарки вы хотите купить</p>
+                    </div>
+            
+                    <div class="step">
+                        <h3>4 шаг</h3>
+                        <p>Один из наших курьеров или партнёров доставит ваш<br> заказ по указанному адресу. Мы отправим вам<br> сообщение в Whats App как только заказ будет<br> доставлен</p>
+                    </div>
+                   
+                </div>
+
+                <div class="step">
+                    <div class="step">
+                        <h3>2 шаг</h3>
+                        <p>Оформите заказ, и мы отправим вам подтверждение на<br> электронную почту, а так же менеджер свяжется с вами<br> по телефону или в WhatsApp</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>3 шаг</h3>
+                        <p>Наши флористы бережно подойдут к созданию букета<br> цветов в самом начале дня или накануне</p>
+                    </div>
+
+                    
+                </div>
+
+                <div class="step">
+                    <h3>5 шаг</h3>
+                    <p>Наслаждайтесь цветами , если вы заказали их для<br> дома или любовью, которой поделились, если вы<br> заказали для друга<br> заказ по указанному адресу. Мы отправим вам<br> сообщение в Whats App как только заказ будет<br> доставлен</p>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="about">
+                <h1>О НАС</h1>               
+            </div>
+
+            <div class="about-us">
+
+                <div class="about">
+                    <h2>LOVER <br>FLOWER  &#8212;</h2> 
+                </div>
+                
+
+                <div class="about-us-h3">
+                    <h3>молодая команда разных людей с одинаковыми ценностями.</h3>
+                </div>
+                
+                <div class="about-us-p">
+                    <p>Мы считаем, что удовольствие от качества длится дольше, чем удовольствие <br>от низкой цены. И поэтому в создание нашей букетерии мы вложили все, <br>чем располагаем: душу, сердце, время и мечты! Мы готовы обещать вам только то, что можем сделать. А делаем мы только самое качественное, самое интересное <br>и обязательно уникальное. Мы всегда честны со своими клиентами во всем – <br>в нашем каталоге только те букеты, которые вы действительно сможете купить.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <div id="app" class="questions background-img-questions">
+            <div class="container ">
+            <div class="headlines">
+                <h1>ОСТАЛИСЬ <br>ВОПРОСЫ?</h1>
+                <p>Отправьте ваш вопрос, заказ,<br>предложение или жалобу через<br>форму обратной связи, и наш<br>специалист свяжется с вами<br>в течение 15 минут.</p>
+            </div>
+            </div>
+
+            <div class="container">
+                <div class="form">
+                    <div class="input-container">
+                        <input v-model="name" type="text" placeholder="Ваше имя">
+                    </div>
+                    <div class="input-container">
+                        <input v-model="phone" type="tel" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="input-container">
+                    <textarea v-model="comment" placeholder="Ваш комментарий"></textarea>
+                </div>
+                <button @click.prevent="sendForm" class="submit-button">Отправить</button>
+                <p class="disclaimer">Нажимая на кнопку "Отправить", я даю свое согласие на обработку<br>персональных данных, в соответствии с <a href="#">Политикой конфиденциальности</a></p>
+            </div>
+           
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <nav class="footer">
+                <ul>
+                    <img src="img/Group 33721.png" alt="">
+                    <li><a class="cat" href="">РЕКВИЗИТЫ</a></li>
+                    <p>ООО «Ловефлове» 220035, Республика<br> Беларусь, г. Минск, ул. Тимирязева д. 67,<br> комн. 112 (пом.11) УНП 193263781, р/с<br> BY55MTBK30120001093300096372 ЗАО<br> «МТБанк», БИК MTBKBY22 220007, г. Минск,<br> улица Толстого</p>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="container">
+            <nav class="footer">
+                <ul>
+                    <li><a class="cat" href="">Каталог</a></li>
+                    <li><a class="a" href="">Популярное</a></li>
+                    <li><a class="a" href="">Сухоцветы</a></li>
+                    <li><a class="a" href="">Букеты роз</a></li>
+                    <li><a class="a" href="">Композиции из цветов</a></li>
+                    <li><a class="a" href="">Индивидуальный букет</a></li>
+                    <li><a class="a" href="">Букет на праздник</a></li>
+                    <li><a class="a" href="">Упаковка подарков</a></li>
+                    <li><a class="a" href="">Шары</a></li>
+                    <li><a class="a" href="">Открытки</a></li>
+                    <li><a class="a" href="">Конверты</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="container">
+            <nav class="footer">
+                <ul>
+                    <li><a class="cat" href="">Букет</a></li>
+                    <li><a class="a" href="">Для девушки</a></li>
+                    <li><a class="a" href="">Для мужчины</a></li>
+                    <li><a class="a" href="">Для жены</a></li>
+                    <li><a class="a" href="">Для коллеги</a></li>
+                    <li><a class="a" href="">Для мамы</a></li>
+                    <li><a class="a" href="">Для начальника</a></li>
+                    <li><a class="a" href="">Для дочки</a></li>
+                    <li><a class="a" href="">Для детей</a></li>
+                    <li><a class="a" href="">Для женщины</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="container">
+            <nav class="footer four">
+                <ul>
+                    <li><a class="cat" href="">Каталог</a></li>
+                    <li><a class="cat" href="">Оформление заказа</a></li>
+                    <li><a class="cat" href="">Контакты</a></li>
+                </ul>
+            </nav>
+            
+        </div>
+
+        <div class="container">
+            <nav class="footer">
+                <ul>
+                    <li><a class="cat" href="">zakaz@loverflower.by</a></li>
+                    <p>Доставка 24/7 по договоренности с оператором</p>
+                </ul>
+
+                <ul>
+                    <li><a class="cat" href="">ул. Тимирязева 67</a></li>
+                    <p>10:00 до 21:00 <br>без выходных</p>
+                </ul>
+
+                <ul>
+                    <li><a class="cat" href="">+375 (29) 113-69-69</a></li>
+                    <p>прием звонков круглосуточно</p>
+                </ul>
+
+                <div class="icon-footer">
+                    <a href=""><img src="img/Group 2.svg" alt=""></a>
+                    <a href=""><img src="img/Group 3.svg" alt=""></a>
+                    <a href=""><img src="img/Group 4.svg" alt=""></a>
+                </div>
+                
+            </nav>     
+            
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
